@@ -1,0 +1,33 @@
+<div class="login-container">
+    <mat-card class="login-card">
+        <mat-card-header>
+            <mat-card-title>Connexion TaskBoard</mat-card-title>
+            <mat-card-subtitle>Entrez vos identifiants pour continuer</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email</mat-label>
+                    <input matInput formControlName="email" placeholder="Ex: admin@test.com">
+                    <mat-error *ngIf="loginForm.get('email')?.hasError('required')">L'email est requis</mat-error>
+                    <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Email invalide</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Mot de passe</mat-label>
+                    <input matInput type="password" formControlName="password">
+                    <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Le mot de passe est
+                        requis</mat-error>
+                    <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Minimum 4 caractères</mat-error>
+                </mat-form-field>
+
+                <div class="actions">
+                    <button mat-flat-button color="primary" type="submit" [disabled]="loginForm.invalid || isLoading">
+                        {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

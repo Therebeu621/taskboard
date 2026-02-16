@@ -1,0 +1,39 @@
+<div class="details-container" *ngIf="task; else loading">
+    <mat-card>
+        <div class="header">
+            <div class="title-section">
+                <mat-card-title>{{ task.title }}</mat-card-title>
+                <mat-card-subtitle>Créé le {{ task.createdAt | date:'medium' }}</mat-card-subtitle>
+            </div>
+            <div class="status-section">
+                <mat-chip-set>
+                    <mat-chip [color]="getStatusColor(task.status)" selected>{{ task.status }}</mat-chip>
+                    <mat-chip>{{ task.priority }} Priority</mat-chip>
+                </mat-chip-set>
+            </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <mat-card-content class="content">
+            <h3>Description</h3>
+            <p class="description">{{ task.description || 'Aucune description.' }}</p>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+            <button mat-button routerLink="/tasks">Retour</button>
+            <button mat-flat-button color="primary" [routerLink]="['/tasks', task.id, 'edit']">
+                <mat-icon>edit</mat-icon> Modifier
+            </button>
+            <button mat-button color="warn" (click)="deleteTask()">
+                <mat-icon>delete</mat-icon> Supprimer
+            </button>
+        </mat-card-actions>
+    </mat-card>
+</div>
+
+<ng-template #loading>
+    <div class="loading-container">
+        Chargement...
+    </div>
+</ng-template>

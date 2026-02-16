@@ -1,0 +1,166 @@
+.list-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 500;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        color: #666;
+    }
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .search-field {
+        width: 300px;
+    }
+
+    .filter-field {
+        width: 150px;
+    }
+
+    .spacer {
+        flex: 1;
+    }
+}
+
+.table-container {
+    background: white;
+    border-radius: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    table {
+        width: 100%;
+        min-width: 600px;
+    }
+}
+
+.task-link {
+    color: #3f51b5;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.priority-badge {
+    font-weight: 500;
+
+    &.high {
+        color: #f44336;
+    }
+
+    &.medium {
+        color: #ff9800;
+    }
+
+    &.low {
+        color: #4caf50;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .list-container {
+        padding: 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 16px;
+
+        h1 {
+            font-size: 20px;
+        }
+    }
+
+    .controls {
+        gap: 12px;
+
+        .search-field {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .filter-field {
+            width: 140px;
+        }
+
+        .spacer {
+            display: none;
+        }
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .list-container {
+        padding: 8px;
+    }
+
+    .header {
+        margin-bottom: 12px;
+
+        h1 {
+            font-size: 18px;
+        }
+
+        .user-info {
+            font-size: 14px;
+        }
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        .search-field,
+        .filter-field {
+            width: 100%;
+        }
+
+        button {
+            width: 100%;
+        }
+
+        .spacer {
+            display: none;
+        }
+    }
+
+    .table-container {
+        margin: 0 -8px;
+        border-radius: 0;
+
+        table {
+            min-width: 520px;
+        }
+    }
+}

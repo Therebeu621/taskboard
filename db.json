@@ -1,0 +1,42 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "email": "admin@test.com",
+            "password": "admin",
+            "name": "Admin User"
+        },
+        {
+            "id": 2,
+            "email": "user@test.com",
+            "password": "user",
+            "name": "Regular User"
+        }
+    ],
+    "tasks": [
+        {
+            "id": 1,
+            "title": "Init Project",
+            "description": "Initialize Angular project with Material",
+            "status": "Done",
+            "priority": "High",
+            "createdAt": "2023-10-25T09:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "title": "Implement Auth",
+            "description": "Create login page and guard",
+            "status": "In Progress",
+            "priority": "High",
+            "createdAt": "2023-10-26T10:00:00.000Z"
+        },
+        {
+            "id": 3,
+            "title": "Design Dashboard",
+            "description": "Create responsive layout for tasks",
+            "status": "Open",
+            "priority": "Medium",
+            "createdAt": "2023-10-27T11:00:00.000Z"
+        }
+    ]
+}

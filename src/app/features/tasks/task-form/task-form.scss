@@ -1,0 +1,68 @@
+.form-container {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+}
+
+mat-card {
+    width: 100%;
+    max-width: 600px;
+    padding: 16px;
+}
+
+mat-card-header {
+    margin-bottom: 24px;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .form-container {
+        padding: 8px;
+    }
+
+    mat-card {
+        padding: 12px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .actions {
+        flex-direction: column;
+
+        button {
+            width: 100%;
+        }
+    }
+}

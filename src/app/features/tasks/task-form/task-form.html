@@ -1,0 +1,52 @@
+<div class="form-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>{{ isEditMode ? 'Modifier la tâche' : 'Nouvelle tâche' }}</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Titre</mat-label>
+                    <input matInput formControlName="title" placeholder="Ex: Corriger bug X">
+                    <mat-error *ngIf="taskForm.get('title')?.hasError('required')">Le titre est requis</mat-error>
+                    <mat-error *ngIf="taskForm.get('title')?.hasError('minlength')">Minimum 3 caractères</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="4"
+                        placeholder="Détails de la tâche..."></textarea>
+                </mat-form-field>
+
+                <div class="row">
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Priorité</mat-label>
+                        <mat-select formControlName="priority">
+                            <mat-option value="Low">Low</mat-option>
+                            <mat-option value="Medium">Medium</mat-option>
+                            <mat-option value="High">High</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Statut</mat-label>
+                        <mat-select formControlName="status">
+                            <mat-option value="Open">Open</mat-option>
+                            <mat-option value="In Progress">In Progress</mat-option>
+                            <mat-option value="Done">Done</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div class="actions">
+                    <button mat-button type="button" routerLink="/tasks">Annuler</button>
+                    <button mat-flat-button color="primary" type="submit" [disabled]="taskForm.invalid || isLoading">
+                        {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>
